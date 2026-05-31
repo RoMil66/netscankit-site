@@ -26,6 +26,29 @@
         a { color: #0071e3; text-decoration: none; }
         a:hover { text-decoration: underline; }
         .lang-switch { text-align: right; margin-bottom: 20px; font-size: 14px; }
+        /* Language switcher */
+        .lang-toggle {
+            display: flex; gap: 0; font-size: 13px; font-weight: 600;
+            border: 1px solid #d2d2d7; border-radius: 8px; overflow: hidden;
+            float: right; margin-bottom: 20px;
+        }
+        @media (prefers-color-scheme: dark) {
+            .lang-toggle { border-color: #38383a; }
+        }
+        .lang-toggle button {
+            padding: 5px 12px; border: none; cursor: pointer;
+            font-size: 13px; font-weight: 600; font-family: inherit;
+            background: transparent; color: #86868b; transition: all 0.2s;
+        }
+        @media (prefers-color-scheme: dark) {
+            .lang-toggle button { color: #98989d; }
+        }
+        .lang-toggle button.active {
+            background: #0071e3; color: #fff;
+        }
+        @media (prefers-color-scheme: dark) {
+            .lang-toggle button.active { background: #0a84ff; }
+        }
         hr { border: none; border-top: 1px solid #d2d2d7; margin: 40px 0; }
         .faq-q { font-weight: 600; margin-top: 16px; }
         .faq-a { margin-bottom: 16px; }
@@ -40,8 +63,13 @@
 </head>
 <body>
 <div class="container">
-    <div class="lang-switch"><a href="#english">English version below</a></div>
+    <div class="lang-toggle">
+        <button id="btn-de" class="active" onclick="setLang('de')">DE</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <div style="clear:both;"></div>
 
+    <div class="lang-de">
     <h1>Support</h1>
     <p class="meta">NetScanKit</p>
 
@@ -54,7 +82,7 @@
     <h2>Häufige Fragen</h2>
 
     <p class="faq-q">Was kann NetScanKit?</p>
-    <p class="faq-a">Die App bietet 19 Netzwerk-Tools direkt auf Ihrem iPhone oder iPad: Erreichbarkeitstest, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (mit TLS-Zertifikatsanzeige und Server-Profil-Erkennung), Port Scan (95+ Ports mit automatischer Server-Profil-Erkennung), Subnet Scan, Wake-on-LAN, Ifconfig, Netstat, ARP, Hostname, WiFi Info, Bluetooth Scanner, NFC Reader, HTTP Headers, SSL Certificate und IP Geolocation.</p>
+    <p class="faq-a">Die App bietet 22 Netzwerk-Tools direkt auf Ihrem iPhone oder iPad: Erreichbarkeitstest, Speed Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (mit TLS-Zertifikatsanzeige und Server-Profil-Erkennung), Port Scan (95+ Ports mit automatischer Server-Profil-Erkennung), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, ARP, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, NFC Reader/Writer, HTTP Headers, SSL Certificate und IP Geolocation.</p>
 
     <p class="faq-q">Was ist die Server-Profil-Erkennung?</p>
     <p class="faq-a">Port Scan und Port Test analysieren automatisch die Kombination offener Ports und erkennen Server-Typen wie Active Directory Domain Controller, Webserver, Mailserver, NAS/Synology, Drucker (AirPrint/AirScan), VPN-Server, Home Assistant und viele mehr.</p>
@@ -88,9 +116,9 @@
 
     <p class="faq-q">Werden meine Daten gespeichert oder gesendet?</p>
     <p class="faq-a">Nein. Keine Eingaben, Ergebnisse oder Nutzungsdaten werden gespeichert oder an Dritte gesendet. Einzige Ausnahme: Das IP-Geolocation-Tool nutzt den öffentlichen Dienst ip-api.com.</p>
+    </div>
 
-    <hr id="english">
-
+    <div class="lang-en" style="display:none;">
     <h1>Support</h1>
     <p class="meta">NetScanKit</p>
 
@@ -103,7 +131,7 @@
     <h2>Frequently Asked Questions</h2>
 
     <p class="faq-q">What can NetScanKit do?</p>
-    <p class="faq-a">The app provides 19 network tools right on your iPhone or iPad: Reachability Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (with TLS certificate display and server profile detection), Port Scan (95+ ports with automatic server profile detection), Subnet Scan, Wake-on-LAN, Ifconfig, Netstat, ARP, Hostname, WiFi Info, Bluetooth Scanner, NFC Reader, HTTP Headers, SSL Certificate, and IP Geolocation.</p>
+    <p class="faq-a">The app provides 22 network tools right on your iPhone or iPad: Reachability Test, Speed Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (with TLS certificate display and server profile detection), Port Scan (95+ ports with automatic server profile detection), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, ARP, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, NFC Reader/Writer, HTTP Headers, SSL Certificate, and IP Geolocation.</p>
 
     <p class="faq-q">What is server profile detection?</p>
     <p class="faq-a">Port Scan and Port Test automatically analyze the combination of open ports and identify server types such as Active Directory Domain Controllers, web servers, mail servers, NAS/Synology, printers (AirPrint/AirScan), VPN servers, Home Assistant, and many more.</p>
@@ -137,6 +165,23 @@
 
     <p class="faq-q">Is any of my data stored or sent?</p>
     <p class="faq-a">No. No inputs, results, or usage data are stored or sent to third parties. The only exception: The IP Geolocation tool uses the public service ip-api.com.</p>
+    </div>
 </div>
+
+<script>
+function setLang(lang) {
+    document.querySelectorAll('.lang-de').forEach(el => el.style.display = lang === 'de' ? '' : 'none');
+    document.querySelectorAll('.lang-en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+    document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
+    localStorage.setItem('nsk-lang', lang);
+}
+(function() {
+    var saved = localStorage.getItem('nsk-lang');
+    if (saved && saved !== 'de') setLang(saved);
+})();
+</script>
+
 </body>
 </html>

@@ -109,6 +109,23 @@
         footer p { font-size: 13px; color: var(--text2); }
         footer a { color: var(--text2); text-decoration: none; margin: 0 12px; }
         footer a:hover { color: var(--accent); }
+
+        /* Language switcher */
+        .lang-toggle {
+            display: flex; gap: 0; font-size: 13px; font-weight: 600;
+            border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+        }
+        .lang-toggle button {
+            padding: 5px 12px; border: none; cursor: pointer;
+            font-size: 13px; font-weight: 600; font-family: inherit;
+            background: transparent; color: var(--text2); transition: all 0.2s;
+        }
+        .lang-toggle button.active {
+            background: var(--accent); color: #fff;
+        }
+        .lang-toggle button:not(.active):hover {
+            color: var(--text);
+        }
     </style>
 </head>
 <body>
@@ -117,9 +134,13 @@
     <div class="inner">
         <a href="/" class="brand">NetScanKit</a>
         <div class="links">
-            <a href="#features">Features</a>
-            <a href="privacy.html">Datenschutz</a>
+            <a href="#features" data-de="Features" data-en="Features">Features</a>
+            <a href="privacy.html" data-de="Datenschutz" data-en="Privacy">Datenschutz</a>
             <a href="support.html">Support</a>
+            <div class="lang-toggle">
+                <button id="btn-de" class="active" onclick="setLang('de')">DE</button>
+                <button id="btn-en" onclick="setLang('en')">EN</button>
+            </div>
         </div>
     </div>
 </nav>
@@ -141,54 +162,71 @@
         </svg>
     </div>
     <h1>NetScanKit</h1>
-    <p class="tagline">22 leistungsstarke Netzwerk-Tools direkt auf deinem iPhone und iPad. Speed Test, Bonjour-Erkennung, BLE Signal Tracker, WiFi Qualitäts-Tracker, NFC Lesen/Schreiben — kein Account, kein Tracking.</p>
+    <p class="tagline lang-de">22 leistungsstarke Netzwerk-Tools direkt auf deinem iPhone und iPad. Speed Test, Bonjour-Erkennung, BLE Signal Tracker, WiFi Qualitäts-Tracker, NFC Lesen/Schreiben — kein Account, kein Tracking.</p>
+    <p class="tagline lang-en" style="display:none;">22 powerful network tools right on your iPhone and iPad. Speed Test, Bonjour discovery, BLE Signal Tracker, WiFi Quality Tracker, NFC Read/Write — no account, no tracking.</p>
     <!-- <a href="https://apps.apple.com/app/idXXXXXXXXXX" class="cta">Im App Store laden</a> -->
-    <p style="margin-top: 24px; color: var(--text2); font-size: 14px;">Demnächst im App Store verfügbar</p>
+    <p class="lang-de" style="margin-top: 24px; color: var(--text2); font-size: 14px;">Demnächst im App Store verfügbar</p>
+    <p class="lang-en" style="display:none; margin-top: 24px; color: var(--text2); font-size: 14px;">Coming soon to the App Store</p>
 </section>
 
 <section class="features" id="features">
-    <h2>Was steckt drin?</h2>
+    <h2 class="lang-de">Was steckt drin?</h2>
+    <h2 class="lang-en" style="display:none;">What's inside?</h2>
     <div class="feature-grid">
         <div class="feature-card">
             <div class="icon">📡</div>
-            <h3>Verbindung & Erreichbarkeit</h3>
-            <p>Teste ob Hosts erreichbar sind, miss Antwortzeiten und prüfe deine Download- & Upload-Geschwindigkeit.</p>
+            <h3 class="lang-de">Verbindung & Erreichbarkeit</h3>
+            <h3 class="lang-en" style="display:none;">Connectivity & Reachability</h3>
+            <p class="lang-de">Teste ob Hosts erreichbar sind, miss Antwortzeiten und prüfe deine Download- & Upload-Geschwindigkeit.</p>
+            <p class="lang-en" style="display:none;">Test if hosts are reachable, measure response times, and check your download & upload speed.</p>
             <p class="tools">Reachability Test • Speed Test</p>
         </div>
         <div class="feature-card">
             <div class="icon">🌐</div>
-            <h3>DNS & Domains</h3>
-            <p>Löse Hostnamen und IPs auf, frage DNS-Records ab und sieh Whois-Daten ein.</p>
+            <h3 class="lang-de">DNS & Domains</h3>
+            <h3 class="lang-en" style="display:none;">DNS & Domains</h3>
+            <p class="lang-de">Löse Hostnamen und IPs auf, frage DNS-Records ab und sieh Whois-Daten ein.</p>
+            <p class="lang-en" style="display:none;">Resolve hostnames and IPs, query DNS records, and view Whois data.</p>
             <p class="tools">NSLookup • Reverse Lookup • DNS Records • Whois</p>
         </div>
         <div class="feature-card">
             <div class="icon">🔓</div>
-            <h3>Ports & Services</h3>
-            <p>Teste einzelne Ports mit Banner-Grabbing und TLS-Zertifikatsanzeige, oder scanne 95+ bekannte Ports. Automatische Server-Profil-Erkennung (AD, Webserver, NAS, Drucker u.v.m.).</p>
+            <h3 class="lang-de">Ports & Services</h3>
+            <h3 class="lang-en" style="display:none;">Ports & Services</h3>
+            <p class="lang-de">Teste einzelne Ports mit Banner-Grabbing und TLS-Zertifikatsanzeige, oder scanne 95+ bekannte Ports. Automatische Server-Profil-Erkennung (AD, Webserver, NAS, Drucker u.v.m.).</p>
+            <p class="lang-en" style="display:none;">Test individual ports with banner grabbing and TLS certificate display, or scan 95+ well-known ports. Automatic server profile detection (AD, web server, NAS, printer, and more).</p>
             <p class="tools">Port Test • Port Scan</p>
         </div>
         <div class="feature-card">
             <div class="icon">🏠</div>
-            <h3>Lokales Netzwerk</h3>
-            <p>Finde aktive Geräte in deinem Subnetz, entdecke Bonjour/mDNS-Dienste und wecke Geräte per Wake-on-LAN.</p>
+            <h3 class="lang-de">Lokales Netzwerk</h3>
+            <h3 class="lang-en" style="display:none;">Local Network</h3>
+            <p class="lang-de">Finde aktive Geräte in deinem Subnetz, entdecke Bonjour/mDNS-Dienste und wecke Geräte per Wake-on-LAN.</p>
+            <p class="lang-en" style="display:none;">Find active devices on your subnet, discover Bonjour/mDNS services, and wake devices via Wake-on-LAN.</p>
             <p class="tools">Subnet Scan • Bonjour Browser • Wake-on-LAN</p>
         </div>
         <div class="feature-card">
             <div class="icon">📱</div>
-            <h3>Gerät & Interface</h3>
-            <p>Alle Netzwerk-Interfaces mit IPs und Netmask, Routing-Tabelle mit allen Routen, Default Gateway aus dem System, DNS-Server, WiFi-Details und Mobilfunk-Infos (Carrier, Funktechnologie, Dual SIM).</p>
+            <h3 class="lang-de">Gerät & Interface</h3>
+            <h3 class="lang-en" style="display:none;">Device & Interface</h3>
+            <p class="lang-de">Alle Netzwerk-Interfaces mit IPs und Netmask, Routing-Tabelle mit allen Routen, Default Gateway aus dem System, DNS-Server, WiFi-Details und Mobilfunk-Infos (Carrier, Funktechnologie, Dual SIM).</p>
+            <p class="lang-en" style="display:none;">All network interfaces with IPs and netmask, routing table, default gateway, DNS servers, WiFi details, and cellular info (carrier, radio technology, dual SIM).</p>
             <p class="tools">Ifconfig • Netstat • ARP • Hostname • WiFi Info • Cellular Info</p>
         </div>
         <div class="feature-card">
             <div class="icon">📶</div>
-            <h3>Bluetooth, WiFi & NFC</h3>
-            <p>BLE-Geräte scannen mit Hersteller-Erkennung und Apple-Gerätetypen. Signal Tracker mit Distanzschätzung. WiFi Qualitäts-Tracker mit Echtzeit-Latenz. NFC-Tags lesen, beschreiben und löschen — mit WiFi Auto-Connect und vCard-Import.</p>
+            <h3 class="lang-de">Bluetooth, WiFi & NFC</h3>
+            <h3 class="lang-en" style="display:none;">Bluetooth, WiFi & NFC</h3>
+            <p class="lang-de">BLE-Geräte scannen mit Hersteller-Erkennung und Apple-Gerätetypen. Signal Tracker mit Distanzschätzung. WiFi Qualitäts-Tracker mit Echtzeit-Latenz. NFC-Tags lesen, beschreiben und löschen — mit WiFi Auto-Connect und vCard-Import.</p>
+            <p class="lang-en" style="display:none;">Scan BLE devices with manufacturer detection and Apple device types. Signal Tracker with distance estimation. WiFi Quality Tracker with real-time latency. Read, write, and erase NFC tags — with WiFi auto-connect and vCard import.</p>
             <p class="tools">Bluetooth Scanner • BLE Signal Tracker • WiFi Quality Tracker • NFC Reader/Writer</p>
         </div>
         <div class="feature-card">
             <div class="icon">🌍</div>
-            <h3>Web & HTTP</h3>
-            <p>Rufe HTTP Response-Header ab, prüfe TLS/SSL-Zertifikate im Detail und ermittle den Standort einer IP-Adresse.</p>
+            <h3 class="lang-de">Web & HTTP</h3>
+            <h3 class="lang-en" style="display:none;">Web & HTTP</h3>
+            <p class="lang-de">Rufe HTTP Response-Header ab, prüfe TLS/SSL-Zertifikate im Detail und ermittle den Standort einer IP-Adresse.</p>
+            <p class="lang-en" style="display:none;">Retrieve HTTP response headers, inspect TLS/SSL certificates in detail, and locate an IP address geographically.</p>
             <p class="tools">HTTP Headers • SSL Certificate • IP Geolocation</p>
         </div>
 
@@ -197,20 +235,45 @@
 
 <section class="privacy-section">
     <div class="inner">
-        <h2>🔒 Deine Daten bleiben bei dir</h2>
-        <p>Alle Abfragen laufen direkt auf deinem Gerät. Kein Account, kein externer Server, kein Tracking, keine Werbung. Null Daten werden erhoben.</p>
-        <a href="privacy.html">Datenschutzerklärung lesen →</a>
+        <h2>🔒 <span class="lang-de">Deine Daten bleiben bei dir</span><span class="lang-en" style="display:none;">Your data stays on your device</span></h2>
+        <p class="lang-de">Alle Abfragen laufen direkt auf deinem Gerät. Kein Account, kein externer Server, kein Tracking, keine Werbung. Null Daten werden erhoben.</p>
+        <p class="lang-en" style="display:none;">All queries run directly on your device. No account, no external server, no tracking, no ads. Zero data collected.</p>
+        <a href="privacy.html" class="lang-de">Datenschutzerklärung lesen →</a>
+        <a href="privacy.html" class="lang-en" style="display:none;">Read Privacy Policy →</a>
     </div>
 </section>
 
 <footer>
     <p>
-        <a href="privacy.html">Datenschutz</a>
+        <a href="privacy.html" class="lang-de">Datenschutz</a>
+        <a href="privacy.html" class="lang-en" style="display:none;">Privacy</a>
         <a href="support.html">Support</a>
-        <a href="mailto:AppsByRoMil66@outlook.com">Kontakt</a>
+        <a href="mailto:AppsByRoMil66@outlook.com" class="lang-de">Kontakt</a>
+        <a href="mailto:AppsByRoMil66@outlook.com" class="lang-en" style="display:none;">Contact</a>
     </p>
-    <p style="margin-top: 12px;">© 2026 Robert Milberger. Alle Rechte vorbehalten.</p>
+    <p class="lang-de" style="margin-top: 12px;">© 2026 Robert Milberger. Alle Rechte vorbehalten.</p>
+    <p class="lang-en" style="display:none; margin-top: 12px;">© 2026 Robert Milberger. All rights reserved.</p>
 </footer>
+
+<script>
+function setLang(lang) {
+    document.querySelectorAll('.lang-de').forEach(el => el.style.display = lang === 'de' ? '' : 'none');
+    document.querySelectorAll('.lang-en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+    document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
+    // Update nav link text
+    document.querySelectorAll('nav .links a[data-de]').forEach(a => {
+        a.textContent = lang === 'de' ? a.dataset.de : a.dataset.en;
+    });
+    localStorage.setItem('nsk-lang', lang);
+}
+// Restore saved language
+(function() {
+    var saved = localStorage.getItem('nsk-lang');
+    if (saved && saved !== 'de') setLang(saved);
+})();
+</script>
 
 </body>
 </html>
