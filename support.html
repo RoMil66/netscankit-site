@@ -82,7 +82,7 @@
     <h2>Häufige Fragen</h2>
 
     <p class="faq-q">Was kann NetScanKit?</p>
-    <p class="faq-a">Die App bietet 21 Netzwerk-Tools direkt auf Ihrem iPhone oder iPad: Erreichbarkeitstest, Speed Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (mit TLS-Zertifikatsanzeige und Server-Profil-Erkennung), Port Scan (95+ Ports mit automatischer Server-Profil-Erkennung), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, NFC Reader/Writer, HTTP Headers, SSL Certificate und IP Geolocation.</p>
+    <p class="faq-a">Die App bietet 22 Netzwerk-Tools direkt auf Ihrem iPhone oder iPad: Erreichbarkeitstest, Speed Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (mit TLS-Zertifikatsanzeige und Server-Profil-Erkennung), Port Scan (95+ Ports mit automatischer Server-Profil-Erkennung), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, Tracker Check, NFC Reader/Writer, HTTP Headers, SSL Certificate und IP Geolocation.</p>
 
     <p class="faq-q">Was ist die Server-Profil-Erkennung?</p>
     <p class="faq-a">Port Scan und Port Test analysieren automatisch die Kombination offener Ports und erkennen Server-Typen wie Active Directory Domain Controller, Webserver, Mailserver, NAS/Synology, Drucker (AirPrint/AirScan), VPN-Server, Home Assistant und viele mehr.</p>
@@ -129,11 +129,14 @@
     <p class="faq-q">Was macht der Bluetooth Scanner?</p>
     <p class="faq-a">Er scannt ca. 8 Sekunden nach BLE-Geräten (Bluetooth Low Energy) in der Nähe und zeigt Name, Hersteller, Gerätetyp, Signalstärke (dBm) und UUID an. Mit „Details abfragen“ verbindet sich die App kurz mit den verbindbaren Geräten und liest Hersteller, Modell und Firmware aus. Klassische Bluetooth-Geräte werden nicht erkannt. Viele Apple-Geräte erscheinen als „(unbekannt)“, weil iOS ihre Funkdaten für andere Apps ausblendet.</p>
 
+    <p class="faq-q">Wie finde ich einen fremden AirTag, der mit mir mitreist?</p>
+    <p class="faq-a">Mit dem Werkzeug „Tracker Check“ (Kategorie Drahtlos). Es sucht 15 Sekunden nach AirTags und anderen Trackern (Wo ist?, Tile, Samsung SmartTag, Google), die gerade nicht bei ihrem Besitzer sind. Scannen Sie an einem zweiten Ort erneut, z. B. im Büro oder nach einer Fahrt: Taucht derselbe Tracker wieder auf, wird er rot markiert, mit Uhrzeit und Entfernung zum ersten Scan. „Orten“ startet die Heiß/Kalt-Suche, „Gehört mir“ blendet eigene Tracker aus. AirTags ohne Besitzer wechseln ihre Kennung einmal am Tag, der Vergleich klappt daher innerhalb desselben Tages; SmartTag und Google-Tracker wechseln sie alle 15 Minuten und werden nur angezeigt. Die Suche läuft nur bei geöffneter App; iOS warnt zusätzlich selbst vor fremden AirTags.</p>
+
     <p class="faq-q">Was kann der NFC Reader?</p>
     <p class="faq-a">Er liest NFC-Tags (NDEF-Format) und zeigt alle verfügbaren Informationen: URI, Text, MIME-Type, Tag-Status, Kapazität, Record-Details und Hex-Dump. Halten Sie einfach Ihr iPhone an das NFC-Tag.</p>
 
     <p class="faq-q">Warum fragt die App nach Standort-Zugriff?</p>
-    <p class="faq-a">Apple erfordert Standort-Berechtigung, um den SSID (WiFi-Name) anzeigen zu können. Der Standort selbst wird nicht gespeichert oder übertragen.</p>
+    <p class="faq-a">Apple erfordert Standort-Berechtigung, um den SSID (WiFi-Name) anzeigen zu können. Der Tracker Check nutzt den Standort freiwillig, um zu erkennen, wie weit zwei Scans auseinanderlagen; dafür bleibt der Ort jedes Scans 24 Stunden auf dem Gerät. Der Standort wird nie übertragen.</p>
 
     <p class="faq-q">Werden meine Daten gespeichert oder gesendet?</p>
     <p class="faq-a">Nein. Keine Eingaben, Ergebnisse oder Nutzungsdaten werden gespeichert oder an Dritte gesendet. Einige Werkzeuge fragen öffentliche Dienste ab, nur wenn Sie sie verwenden: IP Geolocation und WiFi Info (ipwho.is), Whois (RDAP-Server der Registrierungsstellen), Speed Test (Cloudflare/OVH). Details in der Datenschutzerklärung.</p>
@@ -152,7 +155,7 @@
     <h2>Frequently Asked Questions</h2>
 
     <p class="faq-q">What can NetScanKit do?</p>
-    <p class="faq-a">The app provides 21 network tools right on your iPhone or iPad: Reachability Test, Speed Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (with TLS certificate display and server profile detection), Port Scan (95+ ports with automatic server profile detection), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, NFC Reader/Writer, HTTP Headers, SSL Certificate, and IP Geolocation.</p>
+    <p class="faq-a">The app provides 22 network tools right on your iPhone or iPad: Reachability Test, Speed Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (with TLS certificate display and server profile detection), Port Scan (95+ ports with automatic server profile detection), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, Tracker Check, NFC Reader/Writer, HTTP Headers, SSL Certificate, and IP Geolocation.</p>
 
     <p class="faq-q">What is server profile detection?</p>
     <p class="faq-a">Port Scan and Port Test automatically analyze the combination of open ports and identify server types such as Active Directory Domain Controllers, web servers, mail servers, NAS/Synology, printers (AirPrint/AirScan), VPN servers, Home Assistant, and many more.</p>
@@ -199,11 +202,14 @@
     <p class="faq-q">What does the Bluetooth Scanner do?</p>
     <p class="faq-a">It scans for about 8 seconds for nearby BLE (Bluetooth Low Energy) devices and shows their name, manufacturer, device type, signal strength (dBm), and UUID. "Query details" briefly connects to the connectable devices and reads their manufacturer, model, and firmware. Classic Bluetooth devices are not detected. Many Apple devices appear as "(unknown)" because iOS hides their radio data from other apps.</p>
 
+    <p class="faq-q">How do I find an unknown AirTag traveling with me?</p>
+    <p class="faq-a">Use the "Tracker Check" tool (Wireless category). It scans for 15 seconds for AirTags and other trackers (Find My, Tile, Samsung SmartTag, Google) that are currently away from their owner. Scan again at a second place, e.g. at work or after a drive: if the same tracker shows up again, it is marked red, with the time and the distance to the first scan. "Locate" starts the hot/cold search, "It's Mine" hides your own trackers. AirTags away from their owner change their identity once a day, so the comparison works within the same day; SmartTag and Google trackers change it every 15 minutes and are only listed. The check only runs while the app is open; iOS also warns you on its own about unknown AirTags.</p>
+
     <p class="faq-q">What can the NFC Reader do?</p>
     <p class="faq-a">It reads NFC tags (NDEF format) and displays all available information: URI, text, MIME type, tag status, capacity, record details, and hex dump. Simply hold your iPhone near the NFC tag.</p>
 
     <p class="faq-q">Why does the app ask for location access?</p>
-    <p class="faq-a">Apple requires location permission to display the SSID (WiFi name). Your location is not stored or transmitted.</p>
+    <p class="faq-a">Apple requires location permission to display the SSID (WiFi name). Tracker Check optionally uses your location to tell how far apart two scans were; for that, the place of each scan stays on the device for 24 hours. Your location is never transmitted.</p>
 
     <p class="faq-q">Is any of my data stored or sent?</p>
     <p class="faq-a">No. No inputs, results, or usage data are stored or sent to third parties. Some tools query public services, only when you use them: IP Geolocation and WiFi Info (ipwho.is), Whois (the registries' RDAP servers), Speed Test (Cloudflare/OVH). Details in the privacy policy.</p>
