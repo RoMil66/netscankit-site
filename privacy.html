@@ -74,7 +74,7 @@
 
     <h2>Netzwerkzugriff</h2>
     <p>Die App benötigt Netzwerkzugriff, um ihre Kernfunktionen auszuführen (z.B. Erreichbarkeitstests, DNS-Abfragen, Port-Scans, Whois, HTTP-Header-Abfragen). Alle Abfragen gehen direkt an die vom Benutzer angegebenen Ziele — es gibt keinen zwischengeschalteten Server des Entwicklers.</p>
-    <p>Die einzige externe Schnittstelle ist der IP-Geolocation-Dienst (<a href="http://ip-api.com">ip-api.com</a>), der nur bei expliziter Nutzung des „IP Geolocation"-Tools kontaktiert wird.</p>
+    <p>Einige Werkzeuge nutzen öffentliche Dienste, und zwar nur, wenn Sie das jeweilige Werkzeug verwenden: IP Geolocation und WiFi Info (öffentliche IP-Adresse und Anbieter) fragen <a href="https://ipwho.is">ipwho.is</a> ab, WiFi Info prüft über captive.apple.com, ob eine Anmeldeseite (Captive Portal) vorgeschaltet ist, Whois fragt die öffentlichen RDAP-/Whois-Server der Registrierungsstellen ab (über data.iana.org und rdap.org), und der Speed Test lädt Testdaten von Cloudflare bzw. OVH. Dabei wird nur die abgefragte Adresse übertragen sowie, technisch bedingt, Ihre IP-Adresse.</p>
     <h2>Geräteberechtigungen</h2>
     <ul>
         <li><strong>Standort</strong> — Wird nur für die SSID-Anzeige im WiFi-Info-Tool benötigt. Der Standort selbst wird weder gespeichert noch übertragen.</li>
@@ -86,14 +86,17 @@
     <p>Die App enthält kein Tracking, keine Cookies, keine Analyse-SDKs, keine Werbung und keine Telemetrie.</p>
 
     <h2>Datenspeicherung</h2>
-    <p>Die App speichert die letzten 5 Eingaben pro Tool lokal auf Ihrem Gerät (UserDefaults), um sie als Vorschläge im Eingabefeld anzuzeigen. Diese Daten verlassen Ihr Gerät niemals und können durch Deinstallation der App vollständig gelöscht werden.</p>
+    <p>Die App speichert die letzten 5 Eingaben pro Tool lokal auf Ihrem Gerät (UserDefaults), um sie als Vorschläge im Eingabefeld anzuzeigen. Beim WLAN-Raumtest speichert sie die gespeicherten Messpunkte (Raumname, Qualitätswerte, Netzname, Adresse des Access Points, Datum), damit spätere Messungen verglichen werden können; diese lassen sich im Werkzeug über das „…“-Menü löschen. Diese Daten verlassen Ihr Gerät niemals und können durch Deinstallation der App vollständig gelöscht werden.</p>
     <p>Für die 5-tägige Testphase speichert die App nur das Startdatum der Testphase im Schlüsselbund Ihres Geräts und in Ihrem iCloud-Schlüssel-Wert-Speicher, damit die Testphase auf Ihren Geräten gleich zählt. Diese Daten liegen bei Apple in Ihrem eigenen iCloud-Konto; der Entwickler hat keinen Zugriff darauf.</p>
     <p>Käufe wickelt ausschließlich Apple über den App Store ab. Die App prüft nur, ob ein Kauf vorliegt; Zahlungs- oder Kontodaten erhält der Entwickler nicht.</p>
     <p>Darüber hinaus werden keine Abfrageergebnisse, Caches oder Logfiles dauerhaft gespeichert.</p>
 
     <h2>Drittanbieter</h2>
     <ul>
-        <li><strong>ip-api.com</strong> — Wird nur beim IP-Geolocation-Tool verwendet. Unterliegt deren <a href="https://ip-api.com/docs/legal">Datenschutzbestimmungen</a>.</li>
+        <li><strong>ipwho.is</strong> (ipwhois.io): IP Geolocation und WiFi Info. Unterliegt deren <a href="https://ipwhois.io/privacy">Datenschutzbestimmungen</a>.</li>
+        <li><strong>Apple</strong> (captive.apple.com): Captive-Portal-Prüfung in WiFi Info.</li>
+        <li><strong>RDAP-/Whois-Server</strong> der Registrierungsstellen, IANA und rdap.org: Whois.</li>
+        <li><strong>Cloudflare, OVH</strong>: Testdaten für den Speed Test.</li>
     </ul>
     <p>Darüber hinaus werden keine Drittanbieter-Dienste oder SDKs eingesetzt.</p>
 
@@ -114,7 +117,7 @@
 
     <h2>Network access</h2>
     <p>The app requires network access to perform its core functions (e.g. reachability tests, DNS queries, port scans, whois, HTTP header requests). All queries go directly to the user-specified targets — there is no intermediary server operated by the developer.</p>
-    <p>The only external API is the IP geolocation service (<a href="http://ip-api.com">ip-api.com</a>), which is only contacted when the user explicitly uses the "IP Geolocation" tool.</p>
+    <p>Some tools use public services, and only when you use that tool: IP Geolocation and WiFi Info (public IP address and provider) query <a href="https://ipwho.is">ipwho.is</a>, WiFi Info checks via captive.apple.com whether a login page (captive portal) is in the way, Whois queries the registries' public RDAP/Whois servers (via data.iana.org and rdap.org), and Speed Test downloads test data from Cloudflare or OVH. Only the queried address is sent, plus, for technical reasons, your IP address.</p>
 
     <h2>Device permissions</h2>
     <ul>
@@ -128,14 +131,17 @@
     <p>The app contains no tracking, no cookies, no analytics SDKs, no advertising, and no telemetry.</p>
 
     <h2>Data storage</h2>
-    <p>The app stores the last 5 inputs per tool locally on your device (UserDefaults) to display them as suggestions in the input field. This data never leaves your device and can be completely removed by uninstalling the app.</p>
+    <p>The app stores the last 5 inputs per tool locally on your device (UserDefaults) to display them as suggestions in the input field. For the WiFi room test it stores the saved measuring points (room name, quality values, network name, access point address, date) so later measurements can be compared; you can delete them in the tool via the … menu. This data never leaves your device and can be completely removed by uninstalling the app.</p>
     <p>For the 5-day trial, the app stores only the trial start date in your device's keychain and in your iCloud key-value store, so the trial counts the same on all your devices. This data stays with Apple in your own iCloud account; the developer has no access to it.</p>
     <p>Purchases are handled entirely by Apple through the App Store. The app only checks whether a purchase exists; the developer receives no payment or account data.</p>
     <p>No query results, caches, or log files are permanently stored beyond this.</p>
 
     <h2>Third parties</h2>
     <ul>
-        <li><strong>ip-api.com</strong> — Used only by the IP Geolocation tool. Subject to their <a href="https://ip-api.com/docs/legal">privacy policy</a>.</li>
+        <li><strong>ipwho.is</strong> (ipwhois.io): IP Geolocation and WiFi Info. Subject to their <a href="https://ipwhois.io/privacy">privacy policy</a>.</li>
+        <li><strong>Apple</strong> (captive.apple.com): captive portal check in WiFi Info.</li>
+        <li><strong>RDAP/Whois servers</strong> of the registries, IANA, and rdap.org: Whois.</li>
+        <li><strong>Cloudflare, OVH</strong>: test data for Speed Test.</li>
     </ul>
     <p>No other third-party services or SDKs are used.</p>
 
