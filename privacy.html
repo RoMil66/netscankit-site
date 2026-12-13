@@ -79,14 +79,14 @@
     <ul>
         <li><strong>Standort</strong> — Wird für die SSID-Anzeige im WiFi-Info-Tool benötigt und, freiwillig, vom Tracker Check, um zu erkennen, wie weit zwei Scans auseinanderlagen, sowie im NFC Reader, wenn Sie „Aktuellen Ort übernehmen“ antippen (die Koordinaten landen dann nur auf dem Tag, den Sie beschreiben). Der Standort wird nie übertragen.</li>
         <li><strong>Bluetooth</strong> — Wird für den Bluetooth-Scanner und den Tracker Check benötigt, um BLE-Geräte und Tracker in der Umgebung zu finden.</li>
-        <li><strong>NFC</strong> — Wird nur für den NFC Reader benötigt, um NFC-Tags zu lesen, zu beschreiben, zu kopieren und zu sperren.</li>
+        <li><strong>NFC</strong> — Wird nur für den NFC Reader benötigt, um NFC-Tags zu lesen, zu beschreiben, zu kopieren, mit Passwort zu schützen und zu sperren.</li>
         <li><strong>Lokales Netzwerk</strong> — Wird für Subnet Scan, Bonjour Browser und Wake-on-LAN benötigt.</li>
     </ul>
     <h2>Tracking & Analyse</h2>
     <p>Die App enthält kein Tracking, keine Cookies, keine Analyse-SDKs, keine Werbung und keine Telemetrie.</p>
 
     <h2>Datenspeicherung</h2>
-    <p>Die App speichert die letzten 5 Eingaben pro Tool lokal auf Ihrem Gerät (UserDefaults), um sie als Vorschläge im Eingabefeld anzuzeigen. Beim WLAN-Raumtest speichert sie die gespeicherten Messpunkte (Raumname, Qualitätswerte, Netzname, Adresse des Access Points, Datum), damit spätere Messungen verglichen werden können; diese lassen sich im Werkzeug über das „…“-Menü löschen. Der Tracker Check speichert für 24 Stunden, welche Tracker wann gesehen wurden (eine Kennung des Trackers, Uhrzeit und, falls erlaubt, den Ort des Scans), um spätere Scans zu vergleichen; ältere Einträge werden automatisch gelöscht, alle lassen sich über das „…“-Menü löschen. Diese Daten verlassen Ihr Gerät niemals und können durch Deinstallation der App vollständig gelöscht werden.</p>
+    <p>Die App speichert die letzten 5 Eingaben pro Tool lokal auf Ihrem Gerät (UserDefaults), um sie als Vorschläge im Eingabefeld anzuzeigen. Beim WLAN-Raumtest speichert sie die gespeicherten Messpunkte (Raumname, Qualitätswerte, Netzname, Adresse des Access Points, Datum), damit spätere Messungen verglichen werden können; diese lassen sich im Werkzeug über das „…“-Menü löschen. Der Tracker Check speichert für 24 Stunden, welche Tracker wann gesehen wurden (eine Kennung des Trackers, Uhrzeit und, falls erlaubt, den Ort des Scans), um spätere Scans zu vergleichen; ältere Einträge werden automatisch gelöscht, alle lassen sich über das „…“-Menü löschen. Der NFC Reader führt einen Tag-Verlauf (UID und Chip jedes gelesenen oder beschriebenen Tags, Datum, Kurzfassung des Inhalts ohne WLAN-Passwörter sowie Name und Notiz, die Sie selbst vergeben) und speichert Schreib-Vorlagen, die Sie anlegen (Inhalt der Vorlage und ein eventuelles Tag-Passwort); beides lässt sich in der App löschen. Diese Daten verlassen Ihr Gerät niemals und können durch Deinstallation der App vollständig gelöscht werden.</p>
     <p>Für die 5-tägige Testphase speichert die App nur das Startdatum der Testphase im Schlüsselbund Ihres Geräts und in Ihrem iCloud-Schlüssel-Wert-Speicher, damit die Testphase auf Ihren Geräten gleich zählt. Diese Daten liegen bei Apple in Ihrem eigenen iCloud-Konto; der Entwickler hat keinen Zugriff darauf.</p>
     <p>Käufe wickelt ausschließlich Apple über den App Store ab. Die App prüft nur, ob ein Kauf vorliegt; Zahlungs- oder Kontodaten erhält der Entwickler nicht.</p>
     <p>Darüber hinaus werden keine Abfrageergebnisse, Caches oder Logfiles dauerhaft gespeichert.</p>
@@ -123,7 +123,7 @@
     <ul>
         <li><strong>Location</strong> — Required to display the SSID in the WiFi Info tool and, optionally, used by Tracker Check to tell how far apart two scans were, and by the NFC Reader when you tap "Use Current Location" (the coordinates then go only onto the tag you write). Your location is never transmitted.</li>
         <li><strong>Bluetooth</strong> — Required for the Bluetooth Scanner and Tracker Check to discover nearby BLE devices and trackers.</li>
-        <li><strong>NFC</strong> — Required only for the NFC Reader to read, write, copy and lock NFC tags.</li>
+        <li><strong>NFC</strong> — Required only for the NFC Reader to read, write, copy, password-protect and lock NFC tags.</li>
         <li><strong>Local Network</strong> — Required for Subnet Scan, Bonjour Browser, and Wake-on-LAN.</li>
     </ul>
 
@@ -131,7 +131,7 @@
     <p>The app contains no tracking, no cookies, no analytics SDKs, no advertising, and no telemetry.</p>
 
     <h2>Data storage</h2>
-    <p>The app stores the last 5 inputs per tool locally on your device (UserDefaults) to display them as suggestions in the input field. For the WiFi room test it stores the saved measuring points (room name, quality values, network name, access point address, date) so later measurements can be compared; you can delete them in the tool via the … menu. Tracker Check stores for 24 hours which trackers were seen and when (an identifier of the tracker, the time and, if allowed, the place of the scan) so later scans can be compared; older entries are deleted automatically, and all of them can be deleted via the … menu. This data never leaves your device and can be completely removed by uninstalling the app.</p>
+    <p>The app stores the last 5 inputs per tool locally on your device (UserDefaults) to display them as suggestions in the input field. For the WiFi room test it stores the saved measuring points (room name, quality values, network name, access point address, date) so later measurements can be compared; you can delete them in the tool via the … menu. Tracker Check stores for 24 hours which trackers were seen and when (an identifier of the tracker, the time and, if allowed, the place of the scan) so later scans can be compared; older entries are deleted automatically, and all of them can be deleted via the … menu. The NFC Reader keeps a tag history (UID and chip of every tag read or written, date, a short summary of its content without WiFi passwords, and the name and note you give it) and stores the write templates you create (the template's content and a tag password, if any); both can be deleted in the app. This data never leaves your device and can be completely removed by uninstalling the app.</p>
     <p>For the 5-day trial, the app stores only the trial start date in your device's keychain and in your iCloud key-value store, so the trial counts the same on all your devices. This data stays with Apple in your own iCloud account; the developer has no access to it.</p>
     <p>Purchases are handled entirely by Apple through the App Store. The app only checks whether a purchase exists; the developer receives no payment or account data.</p>
     <p>No query results, caches, or log files are permanently stored beyond this.</p>

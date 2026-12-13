@@ -134,6 +134,18 @@
 
     <p class="faq-q">Was kann der NFC Reader?</p>
     <p class="faq-a">Er liest NFC-Tags und zeigt den Inhalt (Links, Text, WLAN-Zugang, Kontakte) sowie den Chip: Typ (z. B. NTAG215), UID, Speicher und Schreibschutz. Bei NXP-Chips (NTAG, MIFARE Ultralight EV1) prüft er die Original-Signatur des Herstellers und erkennt so viele Nachbauten. „Schreiben“ bietet Vorlagen für Link, Text, WLAN, Kontakt, Anruf, SMS, E-Mail und Ort; mit „Als weiteren Eintrag sammeln“ kommen mehrere Einträge auf einen Tag. Ist „Vorhandenen Inhalt behalten“ eingeschaltet, wird der neue Eintrag an den bisherigen Inhalt angehängt, statt ihn zu ersetzen. Nach dem Lesen eines Tags mit mehreren Einträgen übernimmt „Reihenfolge ändern“ die Einträge in die Schreibliste: Dort sortieren Sie sie mit den Pfeilen um und schreiben sie auf denselben Tag zurück. Der erste Eintrag ist der, den Handys beim Antippen öffnen; Android übernimmt ein WLAN nur, wenn es an erster Stelle steht. „Kopieren“ überträgt den Inhalt eines Tags auf einen leeren Tag: erst den Quell-Tag, dann den Ziel-Tag anhalten. Unter „Mehr“ finden Sie den Speicherauszug (Seiten als Hex und Text), „Tag löschen“ und „Dauerhaft sperren“. Achtung: Eine dauerhafte Sperre lässt sich nicht rückgängig machen.</p>
+
+    <p class="faq-q">Wie beschreibe ich viele NFC-Tags auf einmal?</p>
+    <p class="faq-a">Stellen Sie unter „Schreiben“ den Inhalt zusammen, öffnen Sie „Optionen“ und schalten Sie „Serie“ ein. Nach „Serie starten“ halten Sie einen Tag nach dem anderen an; jeder bekommt denselben Inhalt. Steht {n} in einem Text, einer URL oder einem Etikett (z. B. „Raum {n}“), wird jeder Tag fortlaufend nummeriert; „{n} beginnt bei“ legt den Startwert fest, führende Nullen die Stellen (001, 002 …). iOS beendet eine NFC-Sitzung nach 60 Sekunden: Tippen Sie dann erneut auf „Serie starten“, der Zähler macht weiter. Über „Vorlagen“ speichern Sie den Inhalt samt Passwort-Einstellung unter einem Namen und laden ihn später wieder.</p>
+
+    <p class="faq-q">Kann ich einen NFC-Tag mit einem Passwort schützen?</p>
+    <p class="faq-a">Ja, bei NTAG213/215/216 und MIFARE Ultralight EV1. „Mehr“ → „Passwort setzen“ schützt den Tag gegen Beschreiben; lesen kann ihn weiterhin jedes Handy. Als Passwort dienen 8 Hex-Ziffern (z. B. für andere Apps) oder ein beliebiger Text. „Passwort entfernen“ hebt den Schutz wieder auf. Zum Beschreiben eines geschützten Tags geben Sie das Passwort unter „Schreiben“ → „Optionen“ ein; „Nach dem Schreiben mit Passwort schützen“ schützt neu beschriebene Tags gleich mit. Bewahren Sie das Passwort gut auf: ohne es lässt sich der Tag nicht mehr ändern.</p>
+
+    <p class="faq-q">Was ist ein Netzwerkgerät-Etikett?</p>
+    <p class="faq-a">Eine Schreib-Vorlage für Tags, die Sie auf Router, Switches, Drucker oder Server kleben: Name, IP-Adresse, MAC-Adresse, Standort, Admin-URL und Notiz. Liest NetScanKit so ein Etikett, erscheinen die Tasten Ping, Ports (Port Scan), Wecken (Wake-on-LAN) und Admin (öffnet die Admin-Seite im Browser). Andere Handys zeigen das Etikett als Text.</p>
+
+    <p class="faq-q">Was steht im Tag-Verlauf?</p>
+    <p class="faq-a">Im „…“-Menü des NFC Readers listet „Tag-Verlauf“ jeden Tag, den Sie gelesen oder beschrieben haben: UID, Chip, Datum, wie oft gesehen und eine Kurzfassung des letzten Inhalts (bei WLAN-Tags ohne Passwort). Jedem Tag können Sie einen Namen und eine Notiz geben; beides erscheint, wenn Sie den Tag wieder lesen. „Als CSV exportieren“ gibt die Liste z. B. an Numbers oder Excel weiter. Der Verlauf bleibt nur auf Ihrem Gerät.</p>
     <p class="faq-q">Kann die App Zutrittskarten oder die Seriennummer (UID) eines Tags kopieren?</p>
     <p class="faq-a">Nein. Kopiert wird nur der NDEF-Inhalt. Die UID ist fest im Chip gespeichert, und iOS gibt keinen Zugriff auf 125-kHz-Karten, MIFARE Classic oder verschlüsselte Karten (Bank, Zutritt, Ausweis). Zutrittssysteme, die nur die UID prüfen, lassen sich mit der App also nicht nachbilden.</p>
 
@@ -209,6 +221,18 @@
 
     <p class="faq-q">What can the NFC Reader do?</p>
     <p class="faq-a">It reads NFC tags and shows their content (links, text, WiFi access, contacts) and the chip: type (e.g. NTAG215), UID, memory and write protection. For NXP chips (NTAG, MIFARE Ultralight EV1) it checks the manufacturer's original signature, which exposes many clones. "Write" offers templates for link, text, WiFi, contact, call, SMS, email and location; "Collect as Another Record" puts several records on one tag. With "Keep Existing Content" switched on, new records are added to what is already on the tag instead of replacing it. After reading a tag with several records, "Change Order" moves them into the write list: reorder them with the arrows and write them back to the same tag. The first record is the one phones open when tapped; Android joins a WiFi network only if it comes first. "Copy" transfers a tag's content to a blank tag: hold the source tag first, then the target tag. "More" holds the memory dump (pages as hex and text), "Erase tag" and "Lock permanently". Note: a permanent lock cannot be undone.</p>
+
+    <p class="faq-q">How do I write many NFC tags at once?</p>
+    <p class="faq-a">Put the content together under "Write", open "Options" and switch on "Series". After "Start Series", hold one tag after the other; each gets the same content. If a text, URL or label contains {n} (e.g. "Room {n}"), the tags are numbered; "{n} starts at" sets the first value, and leading zeros set the width (001, 002 …). iOS ends an NFC session after 60 seconds: tap "Start Series" again and the counter goes on. "Templates" saves the content with its password settings under a name, so you can load it again later.</p>
+
+    <p class="faq-q">Can I protect an NFC tag with a password?</p>
+    <p class="faq-a">Yes, on NTAG213/215/216 and MIFARE Ultralight EV1. "More" → "Set password" protects the tag against writing; every phone can still read it. The password is either 8 hex digits (e.g. to match other apps) or any text. "Remove password" lifts the protection. To write to a protected tag, enter its password under "Write" → "Options"; "Protect with password after writing" protects newly written tags right away. Keep the password safe: without it, the tag can no longer be changed.</p>
+
+    <p class="faq-q">What is a network device label?</p>
+    <p class="faq-a">A write template for tags you stick on routers, switches, printers or servers: name, IP address, MAC address, location, admin URL and note. When NetScanKit reads such a label, it offers Ping, Ports (port scan), Wake (Wake-on-LAN) and Admin (opens the admin page in the browser). Other phones show the label as text.</p>
+
+    <p class="faq-q">What is in the tag history?</p>
+    <p class="faq-a">In the NFC Reader's … menu, "Tag History" lists every tag you have read or written: UID, chip, date, how often it was seen and a short summary of its last content (WiFi tags without their password). You can give each tag a name and a note; both appear when you read the tag again. "Export CSV" passes the list on, e.g. to Numbers or Excel. The history stays on your device.</p>
     <p class="faq-q">Can the app copy access cards or a tag's serial number (UID)?</p>
     <p class="faq-a">No. Only the NDEF content is copied. The UID is fixed in the chip, and iOS gives no access to 125 kHz cards, MIFARE Classic or encrypted cards (bank, access, ID). Access systems that only check the UID cannot be duplicated with the app.</p>
 
