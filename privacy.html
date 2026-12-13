@@ -77,9 +77,9 @@
     <p>Einige Werkzeuge nutzen öffentliche Dienste, und zwar nur, wenn Sie das jeweilige Werkzeug verwenden: IP Geolocation und WiFi Info (öffentliche IP-Adresse und Anbieter) fragen <a href="https://ipwho.is">ipwho.is</a> ab, WiFi Info prüft über captive.apple.com, ob eine Anmeldeseite (Captive Portal) vorgeschaltet ist, Whois fragt die öffentlichen RDAP-/Whois-Server der Registrierungsstellen ab (über data.iana.org und rdap.org), und der Speed Test lädt Testdaten von Cloudflare bzw. OVH. Dabei wird nur die abgefragte Adresse übertragen sowie, technisch bedingt, Ihre IP-Adresse.</p>
     <h2>Geräteberechtigungen</h2>
     <ul>
-        <li><strong>Standort</strong> — Wird für die SSID-Anzeige im WiFi-Info-Tool benötigt und, freiwillig, vom Tracker Check, um zu erkennen, wie weit zwei Scans auseinanderlagen. Der Standort wird nie übertragen.</li>
+        <li><strong>Standort</strong> — Wird für die SSID-Anzeige im WiFi-Info-Tool benötigt und, freiwillig, vom Tracker Check, um zu erkennen, wie weit zwei Scans auseinanderlagen, sowie im NFC Reader, wenn Sie „Aktuellen Ort übernehmen“ antippen (die Koordinaten landen dann nur auf dem Tag, den Sie beschreiben). Der Standort wird nie übertragen.</li>
         <li><strong>Bluetooth</strong> — Wird für den Bluetooth-Scanner und den Tracker Check benötigt, um BLE-Geräte und Tracker in der Umgebung zu finden.</li>
-        <li><strong>NFC</strong> — Wird nur für den NFC-Reader benötigt, um NFC-Tags auszulesen.</li>
+        <li><strong>NFC</strong> — Wird nur für den NFC Reader benötigt, um NFC-Tags zu lesen, zu beschreiben, zu kopieren und zu sperren.</li>
         <li><strong>Lokales Netzwerk</strong> — Wird für Subnet Scan, Bonjour Browser und Wake-on-LAN benötigt.</li>
     </ul>
     <h2>Tracking & Analyse</h2>
@@ -121,9 +121,9 @@
 
     <h2>Device permissions</h2>
     <ul>
-        <li><strong>Location</strong> — Required to display the SSID in the WiFi Info tool and, optionally, used by Tracker Check to tell how far apart two scans were. Your location is never transmitted.</li>
+        <li><strong>Location</strong> — Required to display the SSID in the WiFi Info tool and, optionally, used by Tracker Check to tell how far apart two scans were, and by the NFC Reader when you tap "Use Current Location" (the coordinates then go only onto the tag you write). Your location is never transmitted.</li>
         <li><strong>Bluetooth</strong> — Required for the Bluetooth Scanner and Tracker Check to discover nearby BLE devices and trackers.</li>
-        <li><strong>NFC</strong> — Required only for the NFC Reader to read NFC tags.</li>
+        <li><strong>NFC</strong> — Required only for the NFC Reader to read, write, copy and lock NFC tags.</li>
         <li><strong>Local Network</strong> — Required for Subnet Scan, Bonjour Browser, and Wake-on-LAN.</li>
     </ul>
 
