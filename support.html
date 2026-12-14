@@ -75,7 +75,7 @@
 
     <div class="contact-box">
         <h3>Kontakt</h3>
-        <p>Bei Fragen, Problemen oder Feedback:<br>
+        <p>Bei Fragen, Problemen oder Anregungen:<br>
         <a href="mailto:AppsByRoMil66@outlook.com">AppsByRoMil66@outlook.com</a></p>
     </div>
 
@@ -85,10 +85,10 @@
     <p class="faq-a">Die App bietet 22 Netzwerk-Tools direkt auf Ihrem iPhone oder iPad: Erreichbarkeitstest, Speed Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (mit TLS-Zertifikatsanzeige und Server-Profil-Erkennung), Port Scan (95+ Ports mit automatischer Server-Profil-Erkennung), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, Tracker Check, NFC Reader/Writer, HTTP Headers, SSL Certificate und IP Geolocation.</p>
 
     <p class="faq-q">Was ist die Server-Profil-Erkennung?</p>
-    <p class="faq-a">Port Scan und Port Test analysieren automatisch die Kombination offener Ports und erkennen Server-Typen wie Active Directory Domain Controller, Webserver, Mailserver, NAS/Synology, Drucker (AirPrint/AirScan), VPN-Server, Home Assistant und viele mehr.</p>
+    <p class="faq-a">Port Scan und Port Test analysieren automatisch die Kombination offener Ports und erkennen daran Server wie Active Directory Domain Controller, Webserver, Mailserver, NAS/Synology, Drucker (AirPrint/AirScan), VPN-Server, Home Assistant und viele mehr.</p>
 
-    <p class="faq-q">Was ist die Eingabe-History?</p>
-    <p class="faq-a">Alle Eingabefelder merken sich die letzten 5 Eingaben. Tippen Sie auf das Uhr-Symbol neben dem Eingabefeld, um frühere Eingaben wiederzuverwenden. Die History wird lokal auf Ihrem Gerät gespeichert.</p>
+    <p class="faq-q">Was ist der Eingabeverlauf?</p>
+    <p class="faq-a">Alle Eingabefelder merken sich die letzten 5 Eingaben. Tippen Sie auf das Uhr-Symbol neben dem Eingabefeld, um frühere Eingaben wiederzuverwenden. Der Verlauf bleibt auf Ihrem Gerät.</p>
 
     <p class="faq-q">Was kostet NetScanKit?</p>
     <p class="faq-a">Der Download ist kostenlos. Sie können 5 Tage lang alle Werkzeuge uneingeschränkt nutzen. Danach schalten Sie die Vollversion mit einem einmaligen In-App-Kauf frei, ohne Abo. Ein Banner am unteren Rand zeigt, wie viele Testtage noch übrig sind.</p>
@@ -100,18 +100,18 @@
     <p class="faq-a">Tippen Sie oben rechts in der Werkzeugliste auf das Siegel-Symbol und wählen Sie „Kauf wiederherstellen…“. Verwenden Sie dieselbe Apple ID, mit der Sie gekauft haben. Die Funktion finden Sie auch im Kauffenster.</p>
 
     <p class="faq-q">Brauche ich ein Konto oder einen Server?</p>
-    <p class="faq-a">Nein. Alle Abfragen laufen direkt auf Ihrem Gerät. Es wird kein Account und kein externer Server benötigt.</p>
+    <p class="faq-a">Nein. Alle Abfragen laufen direkt auf Ihrem Gerät. Sie brauchen weder ein Konto noch einen eigenen Server.</p>
 
-    <p class="faq-q">Was bedeutet „Port geschlossen"?</p>
+    <p class="faq-q">Was bedeutet „Port geschlossen“?</p>
     <p class="faq-a">Das bedeutet, dass der Ziel-Host auf diesem Port nicht antwortet. Entweder läuft dort kein Dienst, eine Firewall blockiert den Zugriff, oder der Host ist nicht erreichbar.</p>
 
-    <p class="faq-q">Warum zeigt der Erreichbarkeitstest Millisekunden statt ICMP?</p>
-    <p class="faq-a">iOS erlaubt kein ICMP (klassisches Ping). Die App nutzt stattdessen TCP-Probes auf bekannte Ports (80, 443, 22, etc.) und misst die Antwortzeit. Das Ergebnis ist vergleichbar.</p>
+    <p class="faq-q">Warum nutzt der Erreichbarkeitstest kein klassisches Ping?</p>
+    <p class="faq-a">iOS erlaubt kein ICMP (klassisches Ping). Die App baut stattdessen kurz eine Verbindung zu bekannten Ports auf (80, 443, 22 usw.) und misst, wie lange die Antwort dauert. Das Ergebnis ist mit einem Ping vergleichbar.</p>
 
-    <p class="faq-q">Was bedeutet der TLS-Zertifikat-Check beim Port Test?</p>
-    <p class="faq-a">Bei TLS-Ports (443, 993, etc.) baut die App eine verschlüsselte Verbindung auf und zeigt das Server-Zertifikat: Name, Aussteller, Gültigkeit, SANs, TLS-Version und Cipher Suite.</p>
+    <p class="faq-q">Was zeigt die Zertifikatsprüfung beim Port Test?</p>
+    <p class="faq-a">Bei verschlüsselten Ports (443, 993 usw.) baut die App eine verschlüsselte Verbindung auf und zeigt das Server-Zertifikat: Name, Aussteller, Gültigkeit, SANs, TLS-Version und Cipher Suite.</p>
 
-    <p class="faq-q">Warum fragt die App nach lokalem Netzwerk-Zugriff?</p>
+    <p class="faq-q">Warum fragt die App nach Zugriff auf das lokale Netzwerk?</p>
     <p class="faq-a">Für Subnet Scan, Bonjour Browser und Wake-on-LAN muss die App Geräte in Ihrem lokalen Netzwerk erreichen können. iOS zeigt dafür eine Berechtigungsabfrage.</p>
 
     <p class="faq-q">Was zeigt der Subnet Scan?</p>
@@ -127,7 +127,7 @@
     <p class="faq-a">Netzname, Hersteller des Routers bzw. Access Points (aus der BSSID), Verschlüsselung (Warnung bei offenen oder WEP-Netzen), IP-Adressen, DNS-Server mit Anbieter (z. B. Cloudflare, Google), öffentliche IP-Adresse samt Internetanbieter und ob eine Anmeldeseite (Captive Portal) vorgeschaltet ist.</p>
 
     <p class="faq-q">Was macht der Bluetooth Scanner?</p>
-    <p class="faq-a">Er scannt ca. 8 Sekunden nach BLE-Geräten (Bluetooth Low Energy) in der Nähe und zeigt Name, Hersteller, Gerätetyp, Signalstärke (dBm) und UUID an. Mit „Details abfragen“ verbindet sich die App kurz mit den verbindbaren Geräten und liest Hersteller, Modell und Firmware aus. Klassische Bluetooth-Geräte werden nicht erkannt. Viele Apple-Geräte erscheinen als „(unbekannt)“, weil iOS ihre Funkdaten für andere Apps ausblendet.</p>
+    <p class="faq-a">Er sucht etwa 8 Sekunden lang nach BLE-Geräten (Bluetooth Low Energy) in der Nähe und zeigt Name, Hersteller, Gerätetyp, Signalstärke (dBm) und UUID an. Mit „Details abfragen“ verbindet sich die App kurz mit den verbindbaren Geräten und liest Hersteller, Modell und Firmware aus. Klassische Bluetooth-Geräte werden nicht erkannt. Viele Apple-Geräte erscheinen als „(unbekannt)“, weil iOS ihre Funkdaten für andere Apps ausblendet.</p>
 
     <p class="faq-q">Wie finde ich einen fremden AirTag, der mit mir mitreist?</p>
     <p class="faq-a">Mit dem Werkzeug „Tracker Check“ (Kategorie Drahtlos). Es sucht 15 Sekunden nach AirTags und anderen Trackern (Wo ist?, Tile, Samsung SmartTag, Google), die gerade nicht bei ihrem Besitzer sind. Scannen Sie an einem zweiten Ort erneut, z. B. im Büro oder nach einer Fahrt: Taucht derselbe Tracker wieder auf, wird er rot markiert, mit Uhrzeit und Entfernung zum ersten Scan. „Orten“ startet die Heiß/Kalt-Suche, „Gehört mir“ blendet eigene Tracker aus. AirTags ohne Besitzer wechseln ihre Kennung einmal am Tag, der Vergleich klappt daher innerhalb desselben Tages; SmartTag und Google-Tracker wechseln sie alle 15 Minuten und werden nur angezeigt. Die Suche läuft nur bei geöffneter App; iOS warnt zusätzlich selbst vor fremden AirTags.</p>
@@ -152,8 +152,8 @@
     <p class="faq-q">Kann die App Zutrittskarten oder die Seriennummer (UID) eines Tags kopieren?</p>
     <p class="faq-a">Nein. Kopiert wird nur der NDEF-Inhalt. Die UID ist fest im Chip gespeichert, und iOS gibt keinen Zugriff auf 125-kHz-Karten, MIFARE Classic oder verschlüsselte Karten (Bank, Zutritt, Ausweis). Zutrittssysteme, die nur die UID prüfen, lassen sich mit der App also nicht nachbilden.</p>
 
-    <p class="faq-q">Warum fragt die App nach Standort-Zugriff?</p>
-    <p class="faq-a">Apple erfordert Standort-Berechtigung, um den SSID (WiFi-Name) anzeigen zu können. Der Tracker Check nutzt den Standort freiwillig, um zu erkennen, wie weit zwei Scans auseinanderlagen; dafür bleibt der Ort jedes Scans 24 Stunden auf dem Gerät. Der Standort wird nie übertragen.</p>
+    <p class="faq-q">Warum fragt die App nach meinem Standort?</p>
+    <p class="faq-a">iOS gibt den Namen des WLANs (SSID) nur an Apps heraus, die den Standort verwenden dürfen. Der Tracker Check nutzt den Standort freiwillig, um zu erkennen, wie weit zwei Scans auseinanderlagen; dafür bleibt der Ort jedes Scans 24 Stunden auf dem Gerät. Der Standort wird nie übertragen.</p>
 
     <p class="faq-q">Werden meine Daten gespeichert oder gesendet?</p>
     <p class="faq-a">Nein. Keine Eingaben, Ergebnisse oder Nutzungsdaten werden gespeichert oder an Dritte gesendet. Einige Werkzeuge fragen öffentliche Dienste ab, nur wenn Sie sie verwenden: IP Geolocation und WiFi Info (ipwho.is), Whois (RDAP-Server der Registrierungsstellen), Speed Test (Cloudflare/OVH). Details in der Datenschutzerklärung.</p>
