@@ -117,6 +117,9 @@
     <p class="faq-q">Wie erkenne ich neue Geräte in meinem Netz?</p>
     <p class="faq-a">Der Subnet Scan merkt sich bei jedem Lauf die gefundenen Geräte, getrennt für jedes Netz. Beim nächsten Scan sind neue Geräte mit „NEU“ markiert, und unter „Nicht mehr gesehen“ steht, welche fehlen und wann sie zuletzt da waren. Mit „Geräte benennen“ geben Sie Geräten eigene Namen. Erkannt wird ein Gerät an seinem Namen im Netz, ohne Namen an der IP-Adresse; die MAC-Adressen anderer Geräte gibt iOS an Apps nicht weiter. Die Merkliste bleibt auf Ihrem Gerät, Sie können einzelne Einträge vergessen oder die Liste eines Netzes löschen.</p>
 
+    <p class="faq-q">Wie finde ich heraus, was ein Gerät in meinem Netz ist?</p>
+    <p class="faq-a">Tippen Sie im Subnet Scan auf die IP-Adresse des Geräts. Port Scan öffnet sich und prüft das Gerät; das Ergebnis des Subnet Scans bleibt stehen. Bei Adressen im eigenen Netz fragt die App das Gerät außerdem, was es über sich verrät: Name, Gerätetyp, Hersteller und Modell (UPnP), Dienste wie AirPlay, Chromecast, Drucker oder HomeKit (Bonjour), bei Windows-PCs und NAS den Windows-Namen, die Arbeitsgruppe und die MAC-Adresse, dazu DNS-Name und Weboberfläche. Die Fragen gehen nur an dieses eine Gerät. Was ein Gerät nicht preisgibt, kann die App nicht anzeigen.</p>
+
     <p class="faq-q">Was zeigt die Zertifikatsprüfung beim Port Test?</p>
     <p class="faq-a">Bei verschlüsselten Ports (443, 993 usw.) baut die App eine verschlüsselte Verbindung auf und zeigt das Server-Zertifikat: Name, Aussteller, Gültigkeit, SANs, TLS-Version und Cipher Suite.</p>
 
@@ -222,6 +225,9 @@
 
     <p class="faq-q">How do I spot new devices on my network?</p>
     <p class="faq-a">Subnet Scan remembers the devices it finds, separately for each network. At the next scan, new devices are marked "NEW", and "No longer seen" lists the missing ones with the time they were last there. With "Name Devices" you give devices your own names. A device is recognized by its name on the network, or by its IP address if it has no name; iOS does not give apps the MAC addresses of other devices. The watchlist stays on your device; you can forget single entries or delete the list of a network.</p>
+
+    <p class="faq-q">How do I find out what a device on my network is?</p>
+    <p class="faq-a">In Subnet Scan, tap the device's IP address. Port Scan opens and checks the device; the Subnet Scan result stays where it is. For addresses on your own network, the app also asks the device what it reveals about itself: name, device type, manufacturer and model (UPnP), services such as AirPlay, Chromecast, printing or HomeKit (Bonjour), the Windows name, workgroup and MAC address of Windows PCs and NAS, plus DNS name and web interface. The questions go to that one device only. What a device does not reveal, the app cannot show.</p>
 
     <p class="faq-q">What does the TLS certificate check do in Port Test?</p>
     <p class="faq-a">For TLS ports (443, 993, etc.), the app establishes an encrypted connection and displays the server certificate: name, issuer, validity, SANs, TLS version, and cipher suite.</p>
