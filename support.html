@@ -120,6 +120,9 @@
     <p class="faq-q">Wie finde ich heraus, was ein Gerät in meinem Netz ist?</p>
     <p class="faq-a">Tippen Sie im Subnet Scan auf die IP-Adresse des Geräts. Port Scan öffnet sich und prüft das Gerät; das Ergebnis des Subnet Scans bleibt stehen. Bei Adressen im eigenen Netz fragt die App das Gerät außerdem, was es über sich verrät: Name, Gerätetyp, Hersteller und Modell (UPnP), Dienste wie AirPlay, Chromecast, Drucker oder HomeKit (Bonjour), bei Windows-PCs und NAS den Windows-Namen, die Arbeitsgruppe und die MAC-Adresse, dazu DNS-Name und Weboberfläche. Die Fragen gehen nur an dieses eine Gerät. Was ein Gerät nicht preisgibt, kann die App nicht anzeigen.</p>
 
+    <p class="faq-q">Welche Ports prüft Port Scan?</p>
+    <p class="faq-a">Bei Adressen im eigenen Netz alle Ports von 1 bis 1024 und dazu typische Ports von Geräten im Heimnetz, zusammen gut 1100. Unter jedem offenen Port steht, was dort läuft: Titel und Server der Webseite, Name und Ablaufdatum des Zertifikats oder die Begrüßung des Dienstes, etwa die Version von SSH, FTP, Mailserver oder MySQL. Bei Adressen im Internet prüft Port Scan die 89 gängigsten Ports.</p>
+
     <p class="faq-q">Was zeigt die Zertifikatsprüfung beim Port Test?</p>
     <p class="faq-a">Bei verschlüsselten Ports (443, 993 usw.) baut die App eine verschlüsselte Verbindung auf und zeigt das Server-Zertifikat: Name, Aussteller, Gültigkeit, SANs, TLS-Version und Cipher Suite.</p>
 
@@ -228,6 +231,9 @@
 
     <p class="faq-q">How do I find out what a device on my network is?</p>
     <p class="faq-a">In Subnet Scan, tap the device's IP address. Port Scan opens and checks the device; the Subnet Scan result stays where it is. For addresses on your own network, the app also asks the device what it reveals about itself: name, device type, manufacturer and model (UPnP), services such as AirPlay, Chromecast, printing or HomeKit (Bonjour), the Windows name, workgroup and MAC address of Windows PCs and NAS, plus DNS name and web interface. The questions go to that one device only. What a device does not reveal, the app cannot show.</p>
+
+    <p class="faq-q">Which ports does Port Scan check?</p>
+    <p class="faq-a">For addresses on your own network, all ports from 1 to 1024 plus the ports home devices typically use, a little over 1,100 in all. Below each open port it shows what runs there: the web page's title and server, the certificate's name and expiry date, or the service's greeting, such as the SSH, FTP, mail server or MySQL version. For addresses on the internet, Port Scan checks the 89 most common ports.</p>
 
     <p class="faq-q">What does the TLS certificate check do in Port Test?</p>
     <p class="faq-a">For TLS ports (443, 993, etc.), the app establishes an encrypted connection and displays the server certificate: name, issuer, validity, SANs, TLS version, and cipher suite.</p>
