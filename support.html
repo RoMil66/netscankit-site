@@ -82,7 +82,7 @@
     <h2>Häufige Fragen</h2>
 
     <p class="faq-q">Was kann NetScanKit?</p>
-    <p class="faq-a">Die App bietet 22 Netzwerk-Tools direkt auf Ihrem iPhone oder iPad: Erreichbarkeitstest, Speed Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (mit TLS-Zertifikatsanzeige und Server-Profil-Erkennung), Port Scan (95+ Ports mit automatischer Server-Profil-Erkennung), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, Tracker Check, NFC Tags, HTTP Headers, SSL Certificate und IP Geolocation.</p>
+    <p class="faq-a">Die App bietet 24 Netzwerk-Werkzeuge direkt auf Ihrem iPhone oder iPad: Erreichbarkeitstest, Traceroute, Speed Test, NSLookup, Reverse Lookup, DNS Records, Mail Domain Check, Whois, Port Test (mit TLS-Zertifikatsanzeige und Server-Profil-Erkennung), Port Scan (95+ Ports mit automatischer Server-Profil-Erkennung), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, Tracker Check, NFC Tags, HTTP Headers, SSL Certificate und IP Geolocation.</p>
 
     <p class="faq-q">Was ist die Server-Profil-Erkennung?</p>
     <p class="faq-a">Port Scan und Port Test analysieren automatisch die Kombination offener Ports und erkennen daran Server wie Active Directory Domain Controller, Webserver, Mailserver, NAS/Synology, Drucker (AirPrint/AirScan), VPN-Server, Home Assistant und viele mehr.</p>
@@ -107,6 +107,15 @@
 
     <p class="faq-q">Was bedeutet „ICMP“ oder „TCP“ hinter jedem Versuch im Erreichbarkeitstest?</p>
     <p class="faq-a">Ab Version 1.2 misst der Erreichbarkeitstest mit klassischem Ping (ICMP). Manche Geräte beantworten Ping nicht, zum Beispiel Windows-PCs mit eingeschalteter Firewall. Für sie baut die App gleichzeitig kurz eine Verbindung zu bekannten Ports auf (80, 443, 22 usw.) und misst, wie lange die Antwort dauert. Es zählt, was zuerst antwortet; dahinter steht, welcher Weg es war.</p>
+
+    <p class="faq-q">Warum zeigt Traceroute bei vielen Stationen nur Sterne?</p>
+    <p class="faq-a">Eine Station mit * * * leitet Ihre Daten weiter, beantwortet aber die Messung nicht. Viele Anbieter, vor allem im Mobilfunk, schalten diese Antworten ab. Solange am Ende das Ziel erscheint, ist der Weg in Ordnung. Den Namen einer Station liefert die Rückwärtssuche im DNS, das Land der Dienst ipwho.is. Große Dienste wie 1.1.1.1 oder 8.8.8.8 antworten von vielen Standorten aus (Anycast); bei ihnen zeigt die App deshalb kein Land. Hat Ihr Netz kein IPv6, meldet Traceroute das bei IPv6-Zielen sofort.</p>
+
+    <p class="faq-q">Was prüft der Mail-Domain-Check?</p>
+    <p class="faq-a">Geben Sie eine Domain oder eine Mailadresse ein. Die App prüft, wer die Mails annimmt (MX, mit Maildienst wie Microsoft 365 oder Google Workspace), welche Server im Namen der Domain senden dürfen (SPF, samt der Grenze von 10 DNS-Abfragen), ob Mails signiert werden (DKIM, 26 gängige Selektoren oder ein eigener) und was mit gefälschten Mails geschehen soll (DMARC). Dazu kommen MTA-STS, TLS-RPT und BIMI. Jeder Punkt bekommt eine Ampel und eine kurze Erklärung, am Ende steht ein Gesamtergebnis. Die Prüfung läuft nur über DNS; den DNS-Server können Sie wählen.</p>
+
+    <p class="faq-q">Wie erkenne ich neue Geräte in meinem Netz?</p>
+    <p class="faq-a">Der Subnet Scan merkt sich bei jedem Lauf die gefundenen Geräte, getrennt für jedes Netz. Beim nächsten Scan sind neue Geräte mit „NEU“ markiert, und unter „Nicht mehr gesehen“ steht, welche fehlen und wann sie zuletzt da waren. Mit „Geräte benennen“ geben Sie Geräten eigene Namen. Erkannt wird ein Gerät an seinem Namen im Netz, ohne Namen an der IP-Adresse; die MAC-Adressen anderer Geräte gibt iOS an Apps nicht weiter. Die Merkliste bleibt auf Ihrem Gerät, Sie können einzelne Einträge vergessen oder die Liste eines Netzes löschen.</p>
 
     <p class="faq-q">Was zeigt die Zertifikatsprüfung beim Port Test?</p>
     <p class="faq-a">Bei verschlüsselten Ports (443, 993 usw.) baut die App eine verschlüsselte Verbindung auf und zeigt das Server-Zertifikat: Name, Aussteller, Gültigkeit, SANs, TLS-Version und Cipher Suite.</p>
@@ -159,7 +168,7 @@
     <p class="faq-a">iOS gibt den Namen des WLANs (SSID) nur an Apps heraus, die den Standort verwenden dürfen. Der Tracker Check nutzt den Standort freiwillig, um zu erkennen, wie weit zwei Scans auseinanderlagen; dafür bleibt der Ort jedes Scans 24 Stunden auf dem Gerät. Der Standort wird nie übertragen.</p>
 
     <p class="faq-q">Werden meine Daten gespeichert oder gesendet?</p>
-    <p class="faq-a">Nein. Keine Eingaben, Ergebnisse oder Nutzungsdaten werden gespeichert oder an Dritte gesendet. Einige Werkzeuge fragen öffentliche Dienste ab, nur wenn Sie sie verwenden: IP Geolocation und WiFi Info (ipwho.is), Whois (RDAP-Server der Registrierungsstellen), Speed Test (Cloudflare/OVH). Details in der Datenschutzerklärung.</p>
+    <p class="faq-a">Nein. Keine Eingaben, Ergebnisse oder Nutzungsdaten werden gespeichert oder an Dritte gesendet. Einige Werkzeuge fragen öffentliche Dienste ab, nur wenn Sie sie verwenden: IP Geolocation, WiFi Info und Traceroute (ipwho.is), Whois (RDAP-Server der Registrierungsstellen), Speed Test (Cloudflare/OVH). Details in der Datenschutzerklärung.</p>
     </div>
 
     <div class="lang-en" style="display:none;">
@@ -175,7 +184,7 @@
     <h2>Frequently Asked Questions</h2>
 
     <p class="faq-q">What can NetScanKit do?</p>
-    <p class="faq-a">The app provides 22 network tools right on your iPhone or iPad: Reachability Test, Speed Test, NSLookup, Reverse Lookup, DNS Records, Whois, Port Test (with TLS certificate display and server profile detection), Port Scan (95+ ports with automatic server profile detection), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, Tracker Check, NFC Tags, HTTP Headers, SSL Certificate, and IP Geolocation.</p>
+    <p class="faq-a">The app provides 24 network tools right on your iPhone or iPad: Reachability Test, Traceroute, Speed Test, NSLookup, Reverse Lookup, DNS Records, Mail Domain Check, Whois, Port Test (with TLS certificate display and server profile detection), Port Scan (95+ ports with automatic server profile detection), Subnet Scan, Bonjour Browser, Wake-on-LAN, Ifconfig, Netstat, Hostname, WiFi Info, Cellular Info, Bluetooth Scanner, Tracker Check, NFC Tags, HTTP Headers, SSL Certificate, and IP Geolocation.</p>
 
     <p class="faq-q">What is server profile detection?</p>
     <p class="faq-a">Port Scan and Port Test automatically analyze the combination of open ports and identify server types such as Active Directory Domain Controllers, web servers, mail servers, NAS/Synology, printers (AirPrint/AirScan), VPN servers, Home Assistant, and many more.</p>
@@ -200,6 +209,15 @@
 
     <p class="faq-q">What does "ICMP" or "TCP" after each probe in the Reachability Test mean?</p>
     <p class="faq-a">From version 1.2 the Reachability Test measures with classic ping (ICMP). Some devices do not answer ping, for example Windows PCs with the firewall on. For them the app also opens a short connection to well-known ports (80, 443, 22, etc.) and measures how long the answer takes. Whatever answers first counts, and the probe shows which method it was.</p>
+
+    <p class="faq-q">Why does Traceroute show only stars for many stations?</p>
+    <p class="faq-a">A station shown as * * * forwards your traffic but does not answer the probe. Many providers, cellular networks in particular, turn these answers off. As long as the target appears at the end, the route is fine. A station's name comes from a reverse DNS lookup, its country from ipwho.is. Large services such as 1.1.1.1 or 8.8.8.8 answer from many sites (anycast), so the app shows no country for them. If your network has no IPv6, Traceroute says so at once for IPv6 targets.</p>
+
+    <p class="faq-q">What does Mail Domain Check test?</p>
+    <p class="faq-a">Enter a domain or an email address. The app checks who accepts the mail (MX, with the mail service such as Microsoft 365 or Google Workspace), which servers may send on behalf of the domain (SPF, including the limit of 10 DNS lookups), whether mail is signed (DKIM, 26 common selectors or your own) and what should happen to forged mail (DMARC). MTA-STS, TLS-RPT and BIMI are checked too. Each item gets a traffic light and a short explanation, followed by an overall result. The check uses DNS only, and you can choose the DNS server.</p>
+
+    <p class="faq-q">How do I spot new devices on my network?</p>
+    <p class="faq-a">Subnet Scan remembers the devices it finds, separately for each network. At the next scan, new devices are marked "NEW", and "No longer seen" lists the missing ones with the time they were last there. With "Name Devices" you give devices your own names. A device is recognized by its name on the network, or by its IP address if it has no name; iOS does not give apps the MAC addresses of other devices. The watchlist stays on your device; you can forget single entries or delete the list of a network.</p>
 
     <p class="faq-q">What does the TLS certificate check do in Port Test?</p>
     <p class="faq-a">For TLS ports (443, 993, etc.), the app establishes an encrypted connection and displays the server certificate: name, issuer, validity, SANs, TLS version, and cipher suite.</p>
@@ -252,7 +270,7 @@
     <p class="faq-a">Apple requires location permission to display the SSID (WiFi name). Tracker Check optionally uses your location to tell how far apart two scans were; for that, the place of each scan stays on the device for 24 hours. Your location is never transmitted.</p>
 
     <p class="faq-q">Is any of my data stored or sent?</p>
-    <p class="faq-a">No. No inputs, results, or usage data are stored or sent to third parties. Some tools query public services, only when you use them: IP Geolocation and WiFi Info (ipwho.is), Whois (the registries' RDAP servers), Speed Test (Cloudflare/OVH). Details in the privacy policy.</p>
+    <p class="faq-a">No. No inputs, results, or usage data are stored or sent to third parties. Some tools query public services, only when you use them: IP Geolocation, WiFi Info and Traceroute (ipwho.is), Whois (the registries' RDAP servers), Speed Test (Cloudflare/OVH). Details in the privacy policy.</p>
     </div>
 </div>
 
